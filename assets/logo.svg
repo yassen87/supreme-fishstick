@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 130" width="100%" height="100%">
+    <defs>
+        <!-- Gradients -->
+        <linearGradient id="tGradient" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#0284c7" />
+            <stop offset="50%" stop-color="#00d2ff" />
+            <stop offset="100%" stop-color="#10b981" />
+        </linearGradient>
+        <linearGradient id="sGradient" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#10b981" />
+            <stop offset="100%" stop-color="#00f0ff" />
+        </linearGradient>
+        <linearGradient id="accentGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ffb700" />
+            <stop offset="100%" stop-color="#f59e0b" />
+        </linearGradient>
+        <linearGradient id="textGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#0284c7" />
+            <stop offset="100%" stop-color="#10b981" />
+        </linearGradient>
+    </defs>
+    
+    <!-- Logo Icon -->
+    <g transform="translate(20, 10)">
+        <!-- Center Accent (Yellow Triangle) -->
+        <path d="M 52 75 L 75 52 L 62 88 Z" fill="url(#accentGradient)" opacity="0.95" />
+        
+        <!-- Stylized "T" Arrow Part (Blue-Green Gradient) -->
+        <path d="M 28 85 
+                 C 15 65, 20 40, 42 28 
+                 C 55 20, 70 20, 80 25 
+                 L 72 38 
+                 C 65 34, 55 34, 48 38 
+                 C 35 45, 32 60, 40 72 
+                 C 45 80, 55 85, 65 82 
+                 L 65 96 
+                 C 48 98, 34 94, 28 85 Z" 
+              fill="url(#tGradient)" />
+              
+        <!-- Arrow head for "T" pointing Up-Right -->
+        <path d="M 70 12 L 95 32 L 68 45 L 76 34 L 68 23 Z" fill="url(#tGradient)" />
+
+        <!-- Stylized "S" Node Part (Green-Blue Gradient) -->
+        <path d="M 75 32 
+                 C 88 38, 95 50, 92 65 
+                 C 88 80, 74 88, 62 88
+                 C 52 88, 48 82, 45 78
+                 L 53 68
+                 C 56 72, 60 76, 65 76
+                 C 72 76, 80 72, 81 62
+                 C 82 54, 76 46, 68 44
+                 Z" 
+              fill="url(#sGradient)" />
+              
+        <!-- Network Nodes (Interactive circles) -->
+        <circle cx="92" cy="65" r="7" fill="#10b981" stroke="#ffffff" stroke-width="2" />
+        <circle cx="68" cy="44" r="7" fill="#00f0ff" stroke="#ffffff" stroke-width="2" />
+        <circle cx="65" cy="76" r="6" fill="#0284c7" stroke="#ffffff" stroke-width="2" />
+        
+        <!-- Connecting Link Line -->
+        <line x1="68" y1="44" x2="92" y2="65" stroke="#ffffff" stroke-width="2" stroke-opacity="0.6" />
+    </g>
+    
+    <!-- Logo Typography -->
+    <!-- TransSystem English Text -->
+    <text x="145" y="70" font-family="'Outfit', 'Cairo', sans-serif" font-weight="800" font-size="44" fill="url(#textGrad)" letter-spacing="-1">TransSystem</text>
+    
+    <!-- Arabic Subtitle Description -->
+    <text class="logo-subtitle" x="147" y="102" font-family="'Cairo', sans-serif" font-weight="700" font-size="15" fill="#64748b" opacity="0.9">أنظمة ERP للمحلات والشركات الناشئة</text>
+</svg>
