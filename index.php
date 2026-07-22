@@ -1,4 +1,6 @@
 <?php
+$page_title = "TransSystem | أنظمة ERP وإدارة مطابع وحلول برمجية متكاملة";
+$page_desc = "شركة TransSystem متخصصة في تطوير برمجيات إدارة المطابع، أنظمة ERP، ومواقع التجارة الإلكترونية المخصصة للشركات والأنشطة التجارية الكبيرة لتسريع نمو أعمالك.";
 require_once 'header.php';
 ?>
 
@@ -87,19 +89,19 @@ require_once 'header.php';
         <div class="container">
             <div class="stats-grid" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;">
                 <div class="glass" style="padding: 30px; text-align: center; hover:border-color: var(--primary); transition: all 0.3s ease;">
-                    <div class="gradient-text" style="font-size: 42px; font-weight: 900; margin-bottom: 5px;">+100</div>
+                    <div class="gradient-text stat-number" data-target="100" data-prefix="+" style="font-size: 42px; font-weight: 900; margin-bottom: 5px;">+100</div>
                     <div style="font-size: 13px; color: var(--text-muted); font-weight: 700; letter-spacing: 0.5px;">نظام وموقع تم إطلاقه</div>
                 </div>
                 <div class="glass" style="padding: 30px; text-align: center; hover:border-color: var(--primary); transition: all 0.3s ease;">
-                    <div class="gradient-text" style="font-size: 42px; font-weight: 900; margin-bottom: 5px;">+10</div>
+                    <div class="gradient-text stat-number" data-target="10" data-prefix="+" style="font-size: 42px; font-weight: 900; margin-bottom: 5px;">+10</div>
                     <div style="font-size: 13px; color: var(--text-muted); font-weight: 700; letter-spacing: 0.5px;">سنوات خبرة برمجية</div>
                 </div>
                 <div class="glass" style="padding: 30px; text-align: center; hover:border-color: var(--primary); transition: all 0.3s ease;">
-                    <div class="gradient-text" style="font-size: 42px; font-weight: 900; margin-bottom: 5px;">+30</div>
+                    <div class="gradient-text stat-number" data-target="30" data-prefix="+" style="font-size: 42px; font-weight: 900; margin-bottom: 5px;">+30</div>
                     <div style="font-size: 13px; color: var(--text-muted); font-weight: 700; letter-spacing: 0.5px;">مشروع برمي سنوياً</div>
                 </div>
                 <div class="glass" style="padding: 30px; text-align: center; hover:border-color: var(--primary); transition: all 0.3s ease;">
-                    <div class="gradient-text" style="font-size: 42px; font-weight: 900; margin-bottom: 5px;">100%</div>
+                    <div class="gradient-text stat-number" data-target="100" data-suffix="%" style="font-size: 42px; font-weight: 900; margin-bottom: 5px;">100%</div>
                     <div style="font-size: 13px; color: var(--text-muted); font-weight: 700; letter-spacing: 0.5px;">رضا وتوصية عملائنا</div>
                 </div>
             </div>
@@ -306,6 +308,62 @@ require_once 'header.php';
                 setTimeout(typeNextChar, 500);
             }
         }
+
+        // Stats Count Up Animation on Scroll
+        const stats = document.querySelectorAll('.stat-number');
+        const statsSection = document.querySelector('.stats-grid');
+        
+        if (stats.length > 0 && statsSection) {
+            let animated = false;
+            
+            // Set initial state to 0 with prefix/suffix
+            stats.forEach(stat => {
+                const prefix = stat.getAttribute('data-prefix') || '';
+                const suffix = stat.getAttribute('data-suffix') || '';
+                stat.textContent = prefix + '0' + suffix;
+            });
+            
+            const startCounting = () => {
+                stats.forEach(stat => {
+                    const target = parseInt(stat.getAttribute('data-target'));
+                    const prefix = stat.getAttribute('data-prefix') || '';
+                    const suffix = stat.getAttribute('data-suffix') || '';
+                    const duration = 2000; // 2 seconds animation
+                    const startTime = performance.now();
+                    
+                    const updateCount = (timestamp) => {
+                        const elapsed = timestamp - startTime;
+                        const progress = Math.min(elapsed / duration, 1);
+                        
+                        // easeOutQuad curve for smooth decelerating animation
+                        const easeProgress = progress * (2 - progress);
+                        const current = Math.floor(easeProgress * target);
+                        
+                        stat.textContent = prefix + current + suffix;
+                        
+                        if (progress < 1) {
+                            requestAnimationFrame(updateCount);
+                        } else {
+                            stat.textContent = prefix + target + suffix;
+                        }
+                    };
+                    
+                    requestAnimationFrame(updateCount);
+                });
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting && !animated) {
+                        startCounting();
+                        animated = true;
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            observer.observe(statsSection);
+        }
     });
 </script>
 
@@ -356,6 +414,16 @@ require_once 'header.php';
         }
         .services-grid, .clients-grid {
             grid-template-columns: 1fr !important;
+        }
+        #cta-section .glass {
+            padding: 40px 20px !important;
+        }
+        #cta-section .cta-btn {
+            padding: 12px 20px !important;
+            font-size: 14.5px !important;
+            white-space: normal !important;
+            display: inline-flex !important;
+            max-width: 100%;
         }
     }
     @media (max-width: 575px) {

@@ -342,7 +342,7 @@ header {
     top: 0;
     left: 0;
     right: 0;
-    z-index: 1000;
+    z-index: 99999;
     padding: 14px 0;
     background: transparent;
     transition: background 0.35s ease, box-shadow 0.35s ease, padding 0.35s ease;
@@ -371,12 +371,21 @@ header.scrolled {
     gap: 10px;
     flex-shrink: 0;
     text-decoration: none;
+    max-width: 180px; /* Prevent overflow on small screens */
+    transition: opacity 0.3s ease, visibility 0.3s ease;
 }
 .logo-img {
     height: 42px;
     width: auto;
     object-fit: contain;
     transition: transform 0.3s ease;
+}
+/* Invert white background logo to transparent white-on-dark in dark theme, preserving blue brand colors */
+[data-theme="dark"] .logo-img,
+body:not([data-theme="light"]) .logo-img,
+[data-theme="dark"] .nav-logo-mobile,
+body:not([data-theme="light"]) .nav-logo-mobile {
+    filter: invert(1) hue-rotate(180deg) mix-blend-mode: screen;
 }
 .logo:hover .logo-img {
     transform: scale(1.04);
@@ -1082,7 +1091,7 @@ footer { background: var(--bg-card); border-top: 1px solid var(--border-color); 
         width: 290px;
         background: var(--bg-card);
         border-left: 1px solid var(--border-color);
-        z-index: 1200;
+        z-index: 100001;
         display: flex;
         flex-direction: column;
         padding: 20px;
@@ -1206,7 +1215,7 @@ footer { background: var(--bg-card); border-top: 1px solid var(--border-color); 
         inset: 0;
         background: rgba(0,0,0,0.65);
         backdrop-filter: blur(4px);
-        z-index: 1150;
+        z-index: 100000;
         opacity: 0;
         pointer-events: none;
         transition: opacity 0.3s ease;
@@ -1329,4 +1338,14 @@ body.has-welcome-banner .whatsapp-float { bottom: 170px; }
     background: rgba(59, 130, 246, 0.08);
     color: #3b82f6;
     border-color: rgba(59, 130, 246, 0.2);
+}
+
+/* Hide header elements (logo, theme switch, bell) when mobile drawer is open to prevent duplicate overlay */
+body.nav-overlay-open .logo,
+body.nav-overlay-open .theme-toggle,
+body.nav-overlay-open .notification-bell {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    transition: opacity 0.3s ease, visibility 0.3s ease !important;
 }

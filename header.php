@@ -89,8 +89,36 @@ $whatsapp_show_desktop = config('whatsapp.show_on_desktop', true);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TransSystem - الحلول البرمجية المتكاملة للشركات والأنشطة التجارية</title>
-    <meta name="description" content="شركة TransSystem متخصصة في تصميم وتطوير الأنظمة الذكية، برامج ERP، برامج إدارة المطابع، والمواقع الإلكترونية للأنشطة التجارية الكبيرة والشركات.">
+    <?php
+    $default_title = "TransSystem - الحلول البرمجية المتكاملة للشركات والأنشطة التجارية";
+    $default_desc = "شركة TransSystem متخصصة في تصميم وتطوير الأنظمة الذكية، برامج ERP، برامج إدارة المطابع، والمواقع الإلكترونية للأنشطة التجارية الكبيرة والشركات.";
+    
+    $meta_title = isset($page_title) ? $page_title : $default_title;
+    $meta_desc = isset($page_desc) ? $page_desc : $default_desc;
+    
+    $protocol = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? "https://" : "http://";
+    $page_url = $protocol . $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI'];
+    $canonical_url = $protocol . $_SERVER['HTTP_HOST'] . explode('?', $_SERVER['REQUEST_URI'])[0];
+    ?>
+    <title><?php echo htmlspecialchars($meta_title); ?></title>
+    <meta name="description" content="<?php echo htmlspecialchars($meta_desc); ?>">
+    
+    <!-- Canonical Link -->
+    <link rel="canonical" href="<?php echo htmlspecialchars($canonical_url); ?>">
+    
+    <!-- Open Graph / Facebook / WhatsApp -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="<?php echo htmlspecialchars($page_url); ?>">
+    <meta property="og:title" content="<?php echo htmlspecialchars($meta_title); ?>">
+    <meta property="og:description" content="<?php echo htmlspecialchars($meta_desc); ?>">
+    <meta property="og:image" content="<?php echo $protocol . $_SERVER['HTTP_HOST']; ?>/assets/logo-full.png">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="<?php echo htmlspecialchars($page_url); ?>">
+    <meta property="twitter:title" content="<?php echo htmlspecialchars($meta_title); ?>">
+    <meta property="twitter:description" content="<?php echo htmlspecialchars($meta_desc); ?>">
+    <meta property="twitter:image" content="<?php echo $protocol . $_SERVER['HTTP_HOST']; ?>/assets/logo-full.png">
     <link rel="stylesheet" href="styles.css?v=<?php echo filemtime(__DIR__ . '/styles.css'); ?>">
     <link rel="stylesheet" href="assets/fontawesome/css/all.min.css">
     
@@ -147,6 +175,14 @@ $whatsapp_show_desktop = config('whatsapp.show_on_desktop', true);
 </head>
 <body>
 
+    <!-- Mesh Background Animation -->
+    <div class="mesh-bg-container">
+        <div class="mesh-glow-1"></div>
+        <div class="mesh-glow-2"></div>
+        <div class="mesh-glow-3"></div>
+        <div class="grid-overlay"></div>
+    </div>
+
     <!-- Google Tag Manager (noscript) -->
     <?php if ($tracking_enabled && $gtm_id): ?>
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=<?php echo htmlspecialchars($gtm_id); ?>"
@@ -195,12 +231,6 @@ $whatsapp_show_desktop = config('whatsapp.show_on_desktop', true);
             <a href="index.php" class="logo">
                 <img src="assets/logo-full.png" alt="TransSystem" class="logo-img">
             </a>
-            <!-- Hamburger Toggle -->
-            <button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة" aria-expanded="false">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
 
             <nav id="mainNav">
                 <!-- Desktop Navigation -->
@@ -255,6 +285,13 @@ $whatsapp_show_desktop = config('whatsapp.show_on_desktop', true);
                 <!-- Light/Dark Toggle -->
                 <button id="themeToggleBtn" class="theme-toggle" aria-label="Toggle theme">
                     <i class="fa-solid fa-moon"></i>
+                </button>
+
+                <!-- Hamburger Toggle -->
+                <button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
                 </button>
 
                 <?php if ($is_logged_in): ?>
