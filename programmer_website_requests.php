@@ -215,9 +215,7 @@ require_once 'header.php';
                         <tr>
                             <td><?php echo $i + 1; ?></td>
                             <td>
-                                <strong><?php echo htmlspecialchars($r['client_name']); ?></strong>
-                                <?php if ($r['company']): ?><br><span style="font-size: 12px; color: var(--text-muted);"><?php echo htmlspecialchars($r['company']); ?></span><?php endif; ?>
-                                <?php if ($r['client_phone']): ?><br><span style="font-size: 11px; color: var(--primary);"><i class="fa-solid fa-phone"></i> <?php echo htmlspecialchars($r['client_phone']); ?></span><?php endif; ?>
+                                <strong>عميل #<?php echo $r['client_id']; ?></strong>
                             </td>
                             <td>
                                 <span class="badge" style="background: var(--bg-card); color: var(--accent); font-size: 12px;">
@@ -328,10 +326,8 @@ function openDetailsModal(request) {
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">
             <div>
                 <h4 style="color: var(--primary); margin-bottom: 10px; font-size: 14px;"><i class="fa-solid fa-user"></i> معلومات العميل</h4>
-                <p style="font-size: 18px; font-weight: 700; margin-bottom: 5px;">${request.client_name}</p>
-                ${request.company ? `<p style="color: var(--text-muted); font-size: 14px;">${request.company}</p>` : ''}
-                ${request.client_phone ? `<p style="font-size: 13px;"><i class="fa-solid fa-phone" style="color: var(--primary);"></i> ${request.client_phone}</p>` : ''}
-                ${request.client_email ? `<p style="font-size: 13px;"><i class="fa-solid fa-envelope" style="color: var(--accent);"></i> ${request.client_email}</p>` : ''}
+                <p style="font-size: 18px; font-weight: 700; margin-bottom: 5px;">عميل #${request.client_id}</p>
+                <p style="color: var(--text-muted); font-size: 13px;"><i class="fa-solid fa-lock"></i> معلومات العميل والبراند محجوبة ومتاحة للآدمن فقط</p>
             </div>
             <div>
                 <h4 style="color: var(--primary); margin-bottom: 10px; font-size: 14px;"><i class="fa-solid fa-info-circle"></i> تفاصيل الطلب</h4>

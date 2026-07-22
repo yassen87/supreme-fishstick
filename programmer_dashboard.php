@@ -273,9 +273,8 @@ require_once 'header.php';
                 <div>
                     <h3 style="font-size: 22px; font-weight: 800;"><?php echo htmlspecialchars($proj['name']); ?></h3>
                     <p style="color: var(--text-muted); font-size: 14px; margin-top: 5px;">
-                        <i class="fa-solid fa-user"></i> <?php echo htmlspecialchars($proj['client_name']); ?>
-                        <?php if ($proj['company']): ?> &mdash; <?php echo htmlspecialchars($proj['company']); endif; ?>
-                        <?php if ($proj['client_phone']): ?> &mdash; <i class="fa-solid fa-phone"></i> <?php echo htmlspecialchars($proj['client_phone']); endif; ?>
+                        <i class="fa-solid fa-user"></i> عميل #<?php echo $proj['client_id']; ?>
+                        &mdash; <span style="font-size: 12px; color: var(--text-light);"><i class="fa-solid fa-lock"></i> معلومات العميل والبراند محجوبة للمبرمجين ومتاحة للآدمن فقط</span>
                     </p>
                     <?php if ($proj['description']): ?>
                         <p style="margin-top: 10px; font-size: 14px; color: var(--text-muted);"><?php echo nl2br(htmlspecialchars($proj['description'])); ?></p>
@@ -531,7 +530,7 @@ require_once 'header.php';
                     <div style="padding: 15px; border: 1px solid var(--border-color); border-radius: 10px; cursor: pointer;" onclick="window.location='?project=<?php echo $up['id']; ?>'">
                         <strong><?php echo htmlspecialchars($up['name']); ?></strong>
                         <p style="font-size: 12px; color: var(--text-muted); margin-top: 5px;">
-                            <i class="fa-solid fa-user"></i> <?php echo htmlspecialchars($up['client_name']); ?>
+                            <i class="fa-solid fa-user"></i> عميل #<?php echo $up['client_id']; ?>
                         </p>
                         <?php if ($up['description']): ?>
                             <p style="font-size: 12px; color: var(--text-muted); margin-top: 5px;"><?php echo htmlspecialchars(mb_substr($up['description'], 0, 100)); ?></p>
@@ -565,7 +564,7 @@ require_once 'header.php';
                                 <tr>
                                     <td><?php echo $i + 1; ?></td>
                                     <td><strong><?php echo htmlspecialchars($p['name']); ?></strong></td>
-                                    <td style="font-size: 13px;"><?php echo htmlspecialchars($p['client_name']); ?></td>
+                                    <td style="font-size: 13px;">عميل #<?php echo $p['client_id']; ?></td>
                                     <td>
                                         <span class="badge <?php
                                             $ps = ['pending'=>'badge-pending','in_progress'=>'badge-inprogress','completed'=>'badge-completed'];

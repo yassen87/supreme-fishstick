@@ -14,6 +14,11 @@ $perm_data = $perm->fetch();
 
 // Handle add client
 if (isset($_POST['add_client'])) {
+    if ($_SESSION['user_role'] !== 'admin') {
+        $_SESSION['crm_msg'] = 'خطأ: غير مسموح للمشرفين بإضافة عملاء';
+        header('Location: admin_crm.php');
+        exit;
+    }
     $name = filter_input(INPUT_POST, 'name', FILTER_SANITIZE_SPECIAL_CHARS);
     $phone = filter_input(INPUT_POST, 'phone', FILTER_SANITIZE_SPECIAL_CHARS);
     $email = filter_input(INPUT_POST, 'email', FILTER_SANITIZE_SPECIAL_CHARS);
@@ -31,6 +36,11 @@ if (isset($_POST['add_client'])) {
 
 // Handle edit client
 if (isset($_POST['edit_client'])) {
+    if ($_SESSION['user_role'] !== 'admin') {
+        $_SESSION['crm_msg'] = 'خطأ: غير مسموح للمشرفين بتعديل العملاء';
+        header('Location: admin_crm.php');
+        exit;
+    }
     $cid = intval($_POST['client_id']);
     $name = filter_input(INPUT_POST, 'name', FILTER_SANITIZE_SPECIAL_CHARS);
     $phone = filter_input(INPUT_POST, 'phone', FILTER_SANITIZE_SPECIAL_CHARS);
@@ -50,6 +60,11 @@ if (isset($_POST['edit_client'])) {
 
 // Handle delete client
 if (isset($_POST['delete_client'])) {
+    if ($_SESSION['user_role'] !== 'admin') {
+        $_SESSION['crm_msg'] = 'خطأ: غير مسموح للمشرفين بحذف العملاء';
+        header('Location: admin_crm.php');
+        exit;
+    }
     $cid = intval($_POST['client_id']);
     if ($cid) {
         $db->prepare("DELETE FROM crm_clients WHERE id=:id")->execute([':id' => $cid]);
@@ -282,14 +297,23 @@ require_once 'header.php';
         <!-- Client Info Card -->
         <div class="glass" style="padding: 25px; margin-bottom: 25px;">
             <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 15px;">
-                <div>
-                    <h3 style="font-size: 22px; font-weight: 800;"><i class="fa-solid fa-user"></i> <?php echo htmlspecialchars($client['name']); ?></h3>
-                    <p style="color: var(--text-muted); font-size: 14px; margin-top: 5px;">
-                        <?php if ($client['company']): ?><i class="fa-solid fa-building"></i> <?php echo htmlspecialchars($client['company']); ?> &mdash; <?php endif; ?>
-                        <i class="fa-solid fa-phone"></i> <?php echo htmlspecialchars($client['phone'] ?: '-'); ?>
-                        <?php if ($client['email']): ?> &mdash; <i class="fa-solid fa-envelope"></i> <?php echo htmlspecialchars($client['email']); endif; ?>
-                    </p>
-                </div>
+                <?php if ($_SESSION['user_role'] === 'admin'): ?>
+                    <div>
+                        <h3 style="font-size: 22px; font-weight: 800;"><i class="fa-solid fa-user"></i> <?php echo htmlspecialchars($client['name']); ?></h3>
+                        <p style="color: var(--text-muted); font-size: 14px; margin-top: 5px;">
+                            <?php if ($client['company']): ?><i class="fa-solid fa-building"></i> <?php echo htmlspecialchars($client['company']); ?> &mdash; <?php endif; ?>
+                            <i class="fa-solid fa-phone"></i> <?php echo htmlspecialchars($client['phone'] ?: '-'); ?>
+                            <?php if ($client['email']): ?> &mdash; <i class="fa-solid fa-envelope"></i> <?php echo htmlspecialchars($client['email']); endif; ?>
+                        </p>
+                    </div>
+                <?php else: ?>
+                    <div>
+                        <h3 style="font-size: 22px; font-weight: 800;"><i class="fa-solid fa-user"></i> عميل #<?php echo $client['id']; ?></h3>
+                        <p style="color: var(--text-muted); font-size: 14px; margin-top: 5px;">
+                            <span style="color: var(--text-light);"><i class="fa-solid fa-lock"></i> معلومات العميل والبراند محجوبة للمشرفين ومتاحة للآدمن فقط</span>
+                        </p>
+                    </div>
+                <?php endif; ?>
                 <div style="display: flex; gap: 10px; align-items: center;">
                     <span class="badge <?php
                         $status_class = ['new'=>'badge-pending','contacted'=>'badge-contacted','contracted'=>'badge-inprogress','in_progress'=>'badge-inprogress','completed'=>'badge-completed','failed'=>'badge-pending'];
@@ -298,16 +322,18 @@ require_once 'header.php';
                     <span style="font-size: 12px; color: var(--text-muted);"><i class="fa-solid fa-user-plus"></i> <?php echo htmlspecialchars($client['creator_name'] ?: 'غير معروف'); ?></span>
                 </div>
             </div>
-            <?php if ($client['notes']): ?>
+            <?php if ($_SESSION['user_role'] === 'admin' && $client['notes']): ?>
                 <p style="margin-top: 15px; padding: 12px; background: rgba(255,255,255,0.03); border-radius: 8px; font-size: 14px; color: var(--text-muted);"><?php echo nl2br(htmlspecialchars($client['notes'])); ?></p>
             <?php endif; ?>
-            <div style="margin-top: 15px; display: flex; gap: 10px; flex-wrap: wrap;">
-                <button onclick="openEditClient(<?php echo htmlspecialchars(json_encode($client)); ?>)" class="cta-btn btn-ghost" style="padding: 8px 16px; font-size: 13px;"><i class="fa-solid fa-pen"></i> تعديل</button>
-                <form action="admin_crm.php" method="POST" style="display:inline;" onsubmit="return confirm('حذف العميل وجميع اجتماعاته؟');">
-                    <input type="hidden" name="client_id" value="<?php echo $client['id']; ?>">
-                    <button type="submit" name="delete_client" class="cta-btn" style="padding: 8px 16px; font-size: 13px; background: rgba(239,68,68,0.15); border: 1px solid var(--danger); box-shadow: none; color: var(--danger);"><i class="fa-solid fa-trash"></i> حذف</button>
-                </form>
-            </div>
+            <?php if ($_SESSION['user_role'] === 'admin'): ?>
+                <div style="margin-top: 15px; display: flex; gap: 10px; flex-wrap: wrap;">
+                    <button onclick="openEditClient(<?php echo htmlspecialchars(json_encode($client)); ?>)" class="cta-btn btn-ghost" style="padding: 8px 16px; font-size: 13px;"><i class="fa-solid fa-pen"></i> تعديل</button>
+                    <form action="admin_crm.php" method="POST" style="display:inline;" onsubmit="return confirm('حذف العميل وجميع اجتماعاته؟');">
+                        <input type="hidden" name="client_id" value="<?php echo $client['id']; ?>">
+                        <button type="submit" name="delete_client" class="cta-btn" style="padding: 8px 16px; font-size: 13px; background: rgba(239,68,68,0.15); border: 1px solid var(--danger); box-shadow: none; color: var(--danger);"><i class="fa-solid fa-trash"></i> حذف</button>
+                    </form>
+                </div>
+            <?php endif; ?>
         </div>
 
         <!-- Projects Section -->
@@ -542,6 +568,7 @@ require_once 'header.php';
             <span style="font-size: 13px; color: var(--danger);"><i class="fa-solid fa-circle-xmark"></i> <?php echo $fail_count; ?></span>
         </div>
 
+        <?php if ($_SESSION['user_role'] === 'admin'): ?>
         <!-- Inline Add Client Form -->
         <div class="glass" style="padding: 20px; margin-bottom: 20px;">
             <h4 style="font-size: 16px; font-weight: 700; margin-bottom: 15px; color: var(--primary);"><i class="fa-solid fa-user-plus"></i> إضافة عميل جديد</h4>
@@ -586,6 +613,7 @@ require_once 'header.php';
                 </div>
             </form>
         </div>
+        <?php endif; ?>
 
         <!-- Search -->
         <div style="margin-bottom: 20px;">
@@ -615,9 +643,15 @@ require_once 'header.php';
                         <?php foreach ($clients as $i => $c): ?>
                             <tr class="client-row">
                                 <td data-label="#"><?php echo $i + 1; ?></td>
-                                <td data-label="الاسم"><a href="?view=<?php echo $c['id']; ?>" style="color: var(--primary); font-weight: 600; text-decoration: none;"><?php echo htmlspecialchars($c['name']); ?></a></td>
-                                <td data-label="الشركة" style="font-size: 13px;"><?php echo htmlspecialchars($c['company'] ?: '-'); ?></td>
-                                <td data-label="رقم الهاتف" style="font-size: 13px; direction: ltr; text-align: left;"><?php echo htmlspecialchars($c['phone'] ?: '-'); ?></td>
+                                <?php if ($_SESSION['user_role'] === 'admin'): ?>
+                                    <td data-label="الاسم"><a href="?view=<?php echo $c['id']; ?>" style="color: var(--primary); font-weight: 600; text-decoration: none;"><?php echo htmlspecialchars($c['name']); ?></a></td>
+                                    <td data-label="الشركة" style="font-size: 13px;"><?php echo htmlspecialchars($c['company'] ?: '-'); ?></td>
+                                    <td data-label="رقم الهاتف" style="font-size: 13px; direction: ltr; text-align: left;"><?php echo htmlspecialchars($c['phone'] ?: '-'); ?></td>
+                                <?php else: ?>
+                                    <td data-label="الاسم"><a href="?view=<?php echo $c['id']; ?>" style="color: var(--primary); font-weight: 600; text-decoration: none;">عميل #<?php echo $c['id']; ?></a></td>
+                                    <td data-label="الشركة" style="font-size: 13px; color: var(--text-muted);">محجوب للادمن</td>
+                                    <td data-label="رقم الهاتف" style="font-size: 13px; color: var(--text-muted);">محجوب للادمن</td>
+                                <?php endif; ?>
                                 <td data-label="المصدر"><span class="badge badge-pending" style="font-size: 11px;"><?php echo htmlspecialchars($c['source']); ?></span></td>
                                 <td data-label="الحالة">
                                     <span class="badge <?php
@@ -630,11 +664,13 @@ require_once 'header.php';
                                 <td data-label="إجراءات">
                                     <div style="display: flex; gap: 5px;">
                                         <a href="?view=<?php echo $c['id']; ?>" class="action-btn" title="فتح"><i class="fa-solid fa-eye"></i></a>
-                                        <button onclick="openEditClient(<?php echo htmlspecialchars(json_encode($c)); ?>)" class="action-btn" title="تعديل" style="border:none; background:none; cursor:pointer;"><i class="fa-solid fa-pen"></i></button>
-                                        <form action="admin_crm.php" method="POST" style="display:inline;" onsubmit="return confirm('حذف العميل؟');">
-                                            <input type="hidden" name="client_id" value="<?php echo $c['id']; ?>">
-                                            <button type="submit" name="delete_client" class="action-btn btn-danger" title="حذف" style="border:none; background:none; cursor:pointer;"><i class="fa-solid fa-trash"></i></button>
-                                        </form>
+                                        <?php if ($_SESSION['user_role'] === 'admin'): ?>
+                                            <button onclick="openEditClient(<?php echo htmlspecialchars(json_encode($c)); ?>)" class="action-btn" title="تعديل" style="border:none; background:none; cursor:pointer;"><i class="fa-solid fa-pen"></i></button>
+                                            <form action="admin_crm.php" method="POST" style="display:inline;" onsubmit="return confirm('حذف العميل؟');">
+                                                <input type="hidden" name="client_id" value="<?php echo $c['id']; ?>">
+                                                <button type="submit" name="delete_client" class="action-btn btn-danger" title="حذف" style="border:none; background:none; cursor:pointer;"><i class="fa-solid fa-trash"></i></button>
+                                            </form>
+                                        <?php endif; ?>
                                     </div>
                                 </td>
                             </tr>
