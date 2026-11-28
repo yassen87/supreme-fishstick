@@ -211,11 +211,12 @@ if ($user_role === 'admin') {
     </div>
     <?php endif; ?>
 
-    <!-- Preloader -->
+    <!-- Preloader & Smooth Page Transition Veil -->
     <div class="preloader" id="preloader">
         <div class="preloader-spinner"></div>
         <div class="preloader-text"><span>.</span>Transyshub</div>
     </div>
+    <div class="page-transition-veil" id="pageTransitionVeil" aria-hidden="true"></div>
 
     <!-- Scroll Progress Bar -->
     <div id="scrollProgress"></div>
@@ -456,11 +457,23 @@ if ($user_role === 'admin') {
             if (navCloseSheet) navCloseSheet.addEventListener('click', closeNav);
             mainNav.querySelectorAll('a').forEach(link => link.addEventListener('click', closeNav));
 
-            // Scroll reveal
+            // Scroll reveal with automatic grid stagger
+            document.querySelectorAll('.services-grid, .clients-grid, .process-grid, .testimonials-grid, .metrics-strip').forEach(grid => {
+                Array.from(grid.children).forEach((child, idx) => {
+                    if (!child.classList.contains('reveal-up') && !child.classList.contains('reveal-scale')) {
+                        child.classList.add('reveal-up');
+                    }
+                    child.style.transitionDelay = `${(idx % 4) * 85}ms`;
+                });
+            });
+
             const revealObserver = new IntersectionObserver((entries, obs) => {
                 entries.forEach(entry => {
                     if (entry.isIntersecting) {
                         entry.target.classList.add('active');
+                        setTimeout(() => {
+                            entry.target.style.transitionDelay = '0ms';
+                        }, 900);
                         obs.unobserve(entry.target);
                     }
                 });
@@ -469,6 +482,129 @@ if ($user_role === 'admin') {
             document.querySelectorAll('.reveal, .reveal-up, .reveal-down, .reveal-scale').forEach(el => {
                 revealObserver.observe(el);
             });
+
+            // Sliding Capsule Navbar Hover Pill
+            const desktopNavList = document.querySelector('.nav-links-desktop');
+            if (desktopNavList) {
+                const hoverPill = document.createElement('span');
+                hoverPill.className = 'nav-hover-pill';
+                desktopNavList.appendChild(hoverPill);
+
+                const movePillTo = (linkEl) => {
+                    const li = linkEl.parentElement;
+                    hoverPill.style.width = `${li.offsetWidth}px`;
+                    hoverPill.style.transform = `translate3d(${li.offsetLeft}px, -50%, 0)`;
+                    hoverPill.style.opacity = '1';
+                };
+
+                desktopNavList.querySelectorAll('li > a').forEach(link => {
+                    link.addEventListener('mouseenter', () => movePillTo(link));
+                    link.addEventListener('focus', () => movePillTo(link));
+                });
+
+                desktopNavList.addEventListener('mouseleave', () => {
+                    const activeLink = desktopNavList.querySelector('li > a.active');
+                    if (activeLink) {
+                        movePillTo(activeLink);
+                    } else {
+                        hoverPill.style.opacity = '0';
+                    }
+                });
+
+                const initialActive = desktopNavList.querySelector('li > a.active');
+                if (initialActive) {
+                    requestAnimationFrame(() => movePillTo(initialActive));
+                }
+            }
+
+            // Smooth Page-to-Page Transition Veil
+            window.addEventListener('pageshow', () => {
+                document.body.classList.remove('is-leaving');
+            });
+
+            document.querySelectorAll('a[href]').forEach(anchor => {
+                anchor.addEventListener('click', (e) => {
+                    const href = anchor.getAttribute('href');
+                    if (
+                        !href ||
+                        href.startsWith('#') ||
+                        href.startsWith('javascript:') ||
+                        href.startsWith('mailto:') ||
+                        href.startsWith('tel:') ||
+                        anchor.target === '_blank' ||
+                        e.metaKey || e.ctrlKey || e.shiftKey || e.altKey ||
+                        e.defaultPrevented
+                    ) {
+                        return;
+                    }
+                    // Same-page hash navigation check
+                    try {
+                        const dest = new URL(anchor.href, window.location.href);
+                        if (dest.origin !== window.location.origin) return;
+                        if (dest.pathname === window.location.pathname && dest.search === window.location.search && dest.hash) {
+                            return;
+                        }
+                        // If browser doesn't support native cross-document view transitions, play smooth veil transition
+                        if (!('ViewTransition' in window)) {
+                            e.preventDefault();
+                            document.body.classList.add('is-leaving');
+                            setTimeout(() => {
+                                window.location.href = dest.href;
+                            }, 210);
+                        }
+                    } catch (_) {}
+                });
+            });
+
+            // Desktop Interactive Motion: Card Spotlight + Subtle 3D Tilt + Magnetic Buttons
+            const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+            if (!prefersReduced && canHover) {
+                const interactiveCards = document.querySelectorAll('.service-card, .client-card, .metric-card, .process-step, .testimonial-card');
+                interactiveCards.forEach(card => {
+                    card.addEventListener('mousemove', (e) => {
+                        const rect = card.getBoundingClientRect();
+                        const x = e.clientX - rect.left;
+                        const y = e.clientY - rect.top;
+                        card.style.setProperty('--mouse-x', `${x}px`);
+                        card.style.setProperty('--mouse-y', `${y}px`);
+
+                        const normX = (x / rect.width) - 0.5;
+                        const normY = (y / rect.height) - 0.5;
+                        const rotY = normX * 4.2;
+                        const rotX = -normY * 4.2;
+                        card.style.transform = `perspective(950px) translateY(-6px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
+                    });
+
+                    card.addEventListener('mouseleave', () => {
+                        card.style.transform = '';
+                    });
+                });
+
+                // Subtle Magnetic Pull on Primary Hero & Header CTAs
+                document.querySelectorAll('.hero-cta-row .cta-btn, #headerCtaBtn').forEach(btn => {
+                    btn.addEventListener('mousemove', (e) => {
+                        const rect = btn.getBoundingClientRect();
+                        const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.16;
+                        const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.22;
+                        btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${(dy - 2).toFixed(1)}px, 0)`;
+                    });
+                    btn.addEventListener('mouseleave', () => {
+                        btn.style.transform = '';
+                    });
+                });
+
+                // Subtle Parallax on Hero Confetti Dashes
+                const heroConfetti = document.querySelector('.hero-confetti');
+                if (heroConfetti) {
+                    window.addEventListener('mousemove', (e) => {
+                        const mx = ((e.clientX / window.innerWidth) - 0.5) * -18;
+                        const my = ((e.clientY / window.innerHeight) - 0.5) * -14;
+                        heroConfetti.style.transform = `translate3d(${mx.toFixed(1)}px, ${my.toFixed(1)}px, 0)`;
+                    }, { passive: true });
+                }
+            }
 
             // Scroll progress bar
             const scrollProgress = document.getElementById('scrollProgress');
@@ -489,7 +625,7 @@ if ($user_role === 'admin') {
             const hidePreloader = () => preloader.classList.add('hidden');
             if (document.readyState !== 'loading') hidePreloader();
             else document.addEventListener('DOMContentLoaded', hidePreloader);
-            setTimeout(hidePreloader, 450);
+            setTimeout(hidePreloader, 350);
 
             // Welcome Offer Dismiss
             window.hideWelcomeOffer = function(offerId) {
