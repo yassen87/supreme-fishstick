@@ -98,35 +98,177 @@ if ($user_role === 'admin') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <?php
-    $default_title = "Transyshub | تطوير أنظمة ERP وتطبيقات الويب المتكاملة";
-    $default_desc = "شركة Transyshub متخصصة في هندسة وتطوير أنظمة ERP المخصصة وتطبيقات الويب السحابية للشركات، المصانع، المطابع، والأنشطة التجارية الكبرى.";
-    
+    $default_title = "Transyshub | تصميم سيستم ERP، سيستم محاسبة ومخازن وتطبيقات ويب للشركات";
+    $default_desc = "شركة Transyshub الرائدة في تصميم وبرمجة سيستم ERP متكامل، سيستم محاسبة ومخازن وفروع، سيستم إدارة مطابع وكاشير، وتطوير تطبيقات الويب والمتاجر الإلكترونية بقيادة المؤسسين ياسين مصطفى وعمرو سمير.";
+    $default_keywords = "سيستم, سيستم شركات, سيستم محاسبة, سيستم مخازن, سيستم مبيعات, سيستم كاشير, سيستم مطابع, سيستم ERP, تصميم سيستم, برمجة سيستم مخصص, شركة برمجة سيستم, نظام ERP للشركات والمصانع, تطبيقات ويب, برمجة مواقع ومتاجر, Transyshub, Yassen Mostafa, Amr Samir, ياسين مصطفى, عمرو سمير";
+
     $meta_title = isset($page_title) ? $page_title : $default_title;
     $meta_desc = isset($page_desc) ? $page_desc : $default_desc;
-    
+    $meta_keywords = isset($page_keywords) ? $page_keywords : $default_keywords;
+
+    $public_seo_pages = ['index.php', 'services.php', 'clients.php', 'request.php'];
+    $is_public_seo_page = in_array($current_page, $public_seo_pages, true);
+    $robots_directive = $is_public_seo_page
+        ? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+        : 'noindex, nofollow';
+
     $protocol = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? "https://" : "http://";
-    $host = $_SERVER['HTTP_HOST'] ?? 'localhost';
+    $host = $_SERVER['HTTP_HOST'] ?? 'transyshub.com';
+    $base_site_url = rtrim($protocol . $host, '/');
     $req_uri = $_SERVER['REQUEST_URI'] ?? '/';
-    $page_url = $protocol . $host . $req_uri;
-    $canonical_url = $protocol . $host . explode('?', $req_uri)[0];
+    $clean_path = explode('?', $req_uri)[0];
+    if ($clean_path === '/index.php') {
+        $clean_path = '/';
+    }
+    $page_url = $base_site_url . $req_uri;
+    $canonical_url = $base_site_url . $clean_path;
+
+    // Build Schema.org JSON-LD Knowledge Graph for Google Rich Results
+    $schema_graph = [
+        [
+            '@type' => ['Organization', 'ProfessionalService'],
+            '@id' => $base_site_url . '/#organization',
+            'name' => 'Transyshub',
+            'alternateName' => ['ترانسيس هب', 'Transyshub ERP & Web Systems'],
+            'url' => $base_site_url . '/',
+            'logo' => $base_site_url . '/assets/transyshub-logo.svg',
+            'image' => $base_site_url . '/assets/transyshub-logo.svg',
+            'description' => $default_desc,
+            'founder' => [
+                [
+                    '@type' => 'Person',
+                    'name' => 'Yassen Mostafa',
+                    'alternateName' => 'ياسين مصطفى',
+                    'jobTitle' => 'Co-Founder',
+                    'worksFor' => ['@id' => $base_site_url . '/#organization']
+                ],
+                [
+                    '@type' => 'Person',
+                    'name' => 'Amr Samir',
+                    'alternateName' => 'عمرو سمير',
+                    'jobTitle' => 'Co-Founder',
+                    'worksFor' => ['@id' => $base_site_url . '/#organization']
+                ]
+            ],
+            'contactPoint' => [
+                [
+                    '@type' => 'ContactPoint',
+                    'telephone' => '+20-114-105-8632',
+                    'contactType' => 'sales',
+                    'availableLanguage' => ['Arabic', 'English'],
+                    'areaServed' => ['EG', 'SA', 'AE', 'KW', 'QA']
+                ],
+                [
+                    '@type' => 'ContactPoint',
+                    'telephone' => '+20-127-192-8066',
+                    'contactType' => 'customer support',
+                    'availableLanguage' => ['Arabic', 'English'],
+                    'areaServed' => ['EG', 'SA', 'AE', 'KW', 'QA']
+                ]
+            ],
+            'knowsAbout' => [
+                'سيستم ERP متكامل للشركات والمصانع',
+                'سيستم محاسبة ومخازن وفروع',
+                'سيستم مبيعات ونقاط بيع كاشير POS',
+                'سيستم إدارة المطابع وحساب تكاليف الإنتاج',
+                'تصميم وبرمجة سيستم مخصص',
+                'تطوير تطبيقات الويب السحابية Web Applications',
+                'تصميم المتاجر الإلكترونية المترابطة'
+            ]
+        ],
+        [
+            '@type' => 'WebSite',
+            '@id' => $base_site_url . '/#website',
+            'url' => $base_site_url . '/',
+            'name' => 'Transyshub | تصميم سيستم ERP وتطبيقات ويب',
+            'publisher' => ['@id' => $base_site_url . '/#organization'],
+            'inLanguage' => 'ar'
+        ],
+        [
+            '@type' => 'SoftwareApplication',
+            '@id' => $base_site_url . '/#erp-system',
+            'name' => 'سيستم Transyshub ERP لإدارة الشركات والمخازن والمطابع',
+            'applicationCategory' => 'BusinessApplication',
+            'operatingSystem' => 'Web, Cloud, Windows, macOS, iOS, Android',
+            'description' => 'سيستم سحابي متكامل ومخصص لإدارة الحسابات، المخازن، الفروع، نقاط البيع الكاشير، الموارد البشرية، وخطوط الإنتاج والمطابع.',
+            'creator' => ['@id' => $base_site_url . '/#organization'],
+            'offers' => [
+                '@type' => 'Offer',
+                'url' => $base_site_url . '/request.php',
+                'priceCurrency' => 'EGP',
+                'availability' => 'https://schema.org/InStock'
+            ],
+            'aggregateRating' => [
+                '@type' => 'AggregateRating',
+                'ratingValue' => '4.9',
+                'bestRating' => '5',
+                'ratingCount' => '100'
+            ]
+        ]
+    ];
+
+    if ($current_page !== 'index.php' && $is_public_seo_page) {
+        $page_names = [
+            'services.php' => 'خدمات برمجة السيستم وتطبيقات الويب',
+            'clients.php'  => 'شركاء النجاح وسابقة الأعمال',
+            'request.php'  => 'اطلب سيستم مخصص لشركتك'
+        ];
+        $schema_graph[] = [
+            '@type' => 'BreadcrumbList',
+            'itemListElement' => [
+                [
+                    '@type' => 'ListItem',
+                    'position' => 1,
+                    'name' => 'الرئيسية - Transyshub',
+                    'item' => $base_site_url . '/'
+                ],
+                [
+                    '@type' => 'ListItem',
+                    'position' => 2,
+                    'name' => $page_names[$current_page] ?? $meta_title,
+                    'item' => $canonical_url
+                ]
+            ]
+        ];
+    }
     ?>
     <title><?php echo htmlspecialchars($meta_title); ?></title>
     <meta name="description" content="<?php echo htmlspecialchars($meta_desc); ?>">
-    <link rel="canonical" href="<?php echo htmlspecialchars($canonical_url); ?>">
+    <meta name="keywords" content="<?php echo htmlspecialchars($meta_keywords); ?>">
+    <meta name="author" content="Yassen Mostafa, Amr Samir - Transyshub">
+    <meta name="robots" content="<?php echo $robots_directive; ?>">
+    <meta name="googlebot" content="<?php echo $robots_directive; ?>">
+    <meta name="theme-color" content="#030f0c">
 
-    <!-- Open Graph -->
+    <link rel="canonical" href="<?php echo htmlspecialchars($canonical_url); ?>">
+    <link rel="alternate" hreflang="ar" href="<?php echo htmlspecialchars($canonical_url); ?>">
+    <link rel="alternate" hreflang="x-default" href="<?php echo htmlspecialchars($canonical_url); ?>">
+
+    <!-- Performance Preconnects -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Open Graph / Facebook / WhatsApp -->
     <meta property="og:type" content="website">
-    <meta property="og:url" content="<?php echo htmlspecialchars($page_url); ?>">
+    <meta property="og:locale" content="ar_EG">
+    <meta property="og:site_name" content="Transyshub">
+    <meta property="og:url" content="<?php echo htmlspecialchars($canonical_url); ?>">
     <meta property="og:title" content="<?php echo htmlspecialchars($meta_title); ?>">
     <meta property="og:description" content="<?php echo htmlspecialchars($meta_desc); ?>">
-    <meta property="og:image" content="<?php echo $protocol . $host; ?>/assets/transyshub-logo.svg">
+    <meta property="og:image" content="<?php echo $base_site_url; ?>/assets/transyshub-logo.svg">
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="<?php echo htmlspecialchars($page_url); ?>">
+    <meta property="twitter:url" content="<?php echo htmlspecialchars($canonical_url); ?>">
     <meta property="twitter:title" content="<?php echo htmlspecialchars($meta_title); ?>">
     <meta property="twitter:description" content="<?php echo htmlspecialchars($meta_desc); ?>">
-    <meta property="twitter:image" content="<?php echo $protocol . $host; ?>/assets/transyshub-logo.svg">
+    <meta property="twitter:image" content="<?php echo $base_site_url; ?>/assets/transyshub-logo.svg">
+
+    <?php if ($is_public_seo_page): ?>
+    <script type="application/ld+json">
+    <?php echo json_encode(['@context' => 'https://schema.org', '@graph' => $schema_graph], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT); ?>
+    </script>
+    <?php endif; ?>
 
     <link rel="icon" type="image/svg+xml" href="assets/transyshub-logo.svg">
     <link rel="stylesheet" href="styles.css?v=<?php echo filemtime(__DIR__ . '/styles.css'); ?>">
@@ -561,7 +703,7 @@ if ($user_role === 'admin') {
             const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
             if (!prefersReduced && canHover) {
-                const interactiveCards = document.querySelectorAll('.service-card, .client-card, .metric-card, .process-step, .testimonial-card');
+                const interactiveCards = document.querySelectorAll('.service-card, .client-card, .metric-card, .process-step, .testimonial-card, .founder-card');
                 interactiveCards.forEach(card => {
                     card.addEventListener('mousemove', (e) => {
                         const rect = card.getBoundingClientRect();

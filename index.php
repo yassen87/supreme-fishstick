@@ -1,6 +1,7 @@
 <?php
-$page_title = "Transyshub | هندسة وتطوير أنظمة ERP وتطبيقات الويب المتكاملة";
-$page_desc = "شركة Transyshub متخصصة في تصميم وتطوير أنظمة ERP المخصصة وتطبيقات الويب السحابية للشركات، المصانع، المطابع، والعلامات التجارية الرائدة.";
+$page_title = "Transyshub | تصميم سيستم ERP، سيستم محاسبة ومخازن ومطابع وتطبيقات ويب للشركات";
+$page_desc = "هل تبحث عن سيستم لإدارة شركتك؟ شركة Transyshub متخصصة في تصميم وبرمجة سيستم ERP متكامل، سيستم محاسبة ومخازن وفروع، سيستم كاشير ومطابع، وتطبيقات ويب مخصصة بقيادة المؤسسين ياسين مصطفى وعمرو سمير.";
+$page_keywords = "سيستم, سيستم شركات, سيستم محاسبة ومخازن, سيستم مبيعات وكاشير, سيستم مطابع, سيستم ERP, تصميم سيستم, برمجة سيستم مخصص, شركة برمجة سيستم, تطبيقات ويب, Transyshub, Yassen Mostafa, Amr Samir, ياسين مصطفى, عمرو سمير";
 require_once 'header.php';
 ?>
 
@@ -474,20 +475,190 @@ require_once 'header.php';
         </div>
     </section>
 
+    <!-- Founders / Leadership Section (#founders) -->
+    <section id="founders" class="section-block">
+        <div class="container">
+            <div class="section-title reveal-up">
+                <span class="section-eyebrow"><i class="fa-solid fa-user-tie"></i> مؤسسو الشركة والقيادة الهندسية</span>
+                <h2>عقول هندسية تقود رؤية <span class="emerald-highlight">Transyshub</span></h2>
+                <p>تأسست الشركة على يد مهندسين يجمعون بين الخبرة العميقة في بناء أنظمة الـ ERP المعقدة وتطوير تطبيقات الويب السحابية الحديثة.</p>
+            </div>
+
+            <div class="founders-grid">
+                <!-- Founder 1: Yassen Mostafa -->
+                <article class="founder-card reveal-up delay-100" itemscope itemtype="https://schema.org/Person">
+                    <div class="founder-card-header">
+                        <div class="founder-monogram" aria-hidden="true">YM</div>
+                        <div class="founder-meta">
+                            <h3 itemprop="name">ياسين مصطفى</h3>
+                            <span class="founder-en-name" itemprop="alternateName">Yassen Mostafa</span>
+                        </div>
+                    </div>
+                    <span class="founder-role-pill" itemprop="jobTitle">
+                        <i class="fa-solid fa-award"></i> الشريك المؤسس · Co-Founder
+                    </span>
+                    <p class="founder-bio" itemprop="description">
+                        يقود المعمارية الهندسية وتطوير منظومات الـ ERP وتطبيقات الويب السحابية في Transyshub، مع التركيز على بناء سيستم فائق السرعة والأمان يمنح الشركات والمصانع تحكماً لحظياً في كافة عملياتها.
+                    </p>
+                    <div class="founder-tags">
+                        <span class="service-tag">هندسة أنظمة ERP</span>
+                        <span class="service-tag">Web Architecture</span>
+                        <span class="service-tag">التحول الرقمي</span>
+                    </div>
+                </article>
+
+                <!-- Founder 2: Amr Samir -->
+                <article class="founder-card reveal-up delay-200" itemscope itemtype="https://schema.org/Person">
+                    <div class="founder-card-header">
+                        <div class="founder-monogram" aria-hidden="true">AS</div>
+                        <div class="founder-meta">
+                            <h3 itemprop="name">عمرو سمير</h3>
+                            <span class="founder-en-name" itemprop="alternateName">Amr Samir</span>
+                        </div>
+                    </div>
+                    <span class="founder-role-pill" itemprop="jobTitle">
+                        <i class="fa-solid fa-award"></i> الشريك المؤسس · Co-Founder
+                    </span>
+                    <p class="founder-bio" itemprop="description">
+                        يشرف على تحليل دورات العمل المؤسسية وتصميم الحلول البرمجية والمحاسبية المخصصة، لضمان تقديم سيستم متكامل يطابق احتياجات العملاء ويرفع كفاءة المبيعات والمخازن وخطوط الإنتاج.
+                    </p>
+                    <div class="founder-tags">
+                        <span class="service-tag">تحليل وتصميم النظم</span>
+                        <span class="service-tag">أتمتة العمليات</span>
+                        <span class="service-tag">حلول الأعمال</span>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEO High-Intent FAQ Section (#faq) -->
+    <section id="faq" class="section-block alt-surface">
+        <div class="container">
+            <div class="section-title reveal-up">
+                <span class="section-eyebrow"><i class="fa-solid fa-circle-question"></i> أسئلة شائعة حول تصميم السيستم</span>
+                <h2>كل ما تحتاج معرفته قبل طلب <span class="emerald-highlight">سيستم لشركتك</span></h2>
+                <p>إجابات واضحة حول أنظمة الـ ERP، سيستم الحسابات والمخازن، وتطبيقات الويب المخصصة من Transyshub.</p>
+            </div>
+
+            <div class="faq-list reveal-up">
+                <details class="faq-item" open>
+                    <summary class="faq-question">
+                        <span>ما هو أفضل سيستم لإدارة الشركات والمخازن والفروع؟</span>
+                        <span class="faq-icon"><i class="fa-solid fa-chevron-down"></i></span>
+                    </summary>
+                    <div class="faq-answer">
+                        أفضل سيستم هو الذي يُفصّل حول دورة عملك الفعلية؛ في Transyshub نطوّر سيستم ERP سحابي يربط الحسابات العامة، المخازن، المشتريات، المبيعات، شؤون الموظفين، وجميع الفروع في شاشة مركزية لحظية تعمل من الكمبيوتر أو الموبايل.
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary class="faq-question">
+                        <span>هل يمكن تصميم وبرمجة سيستم مخصص بالكامل حسب طبيعة نشاطي؟</span>
+                        <span class="faq-icon"><i class="fa-solid fa-chevron-down"></i></span>
+                    </summary>
+                    <div class="faq-answer">
+                        نعم 100%، نحن لا نفرض عليك قوالب جامدة؛ يدرس فريقنا الهندسي طريقة عمل شركتك أو مصنعك ونقوم ببرمجة سيستم مخصص وتطبيق ويب يطابق دورتك المستندية والمحاسبية مع إمكانية إضافة مميزات مستقبلية في أي وقت.
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary class="faq-question">
+                        <span>هل تقدمون سيستم كاشير ومبيعات مربوط بمتجر إلكتروني؟</span>
+                        <span class="faq-icon"><i class="fa-solid fa-chevron-down"></i></span>
+                    </summary>
+                    <div class="faq-answer">
+                        بالتأكيد، نقدم سيستم نقاط بيع كاشير (POS) يدعم الباركود والفواتير الضريبية، مربوطاً بمزامنة لحظية مع متجرك الإلكتروني والمخازن وشركات الشحن وبوابات الدفع الإلكتروني لمنع أي تضارب في الكميات.
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary class="faq-question">
+                        <span>ما مميزات سيستم إدارة المطابع وخطوط الإنتاج من Transyshub؟</span>
+                        <span class="faq-icon"><i class="fa-solid fa-chevron-down"></i></span>
+                    </summary>
+                    <div class="faq-answer">
+                        يتميز سيستم المطابع لدينا بحساب دقيق لتكاليف الورق والأحبار والقص والتجليد ومساحات البنرات تلقائياً، مع متابعة أوامر الشغل عبر مراحل التصميم والطباعة والتسليم ومراقبة مخزون الخامات والهالك.
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary class="faq-question">
+                        <span>هل يشمل السيستم تدريب الموظفين ودعماً فنياً مستمراً؟</span>
+                        <span class="faq-icon"><i class="fa-solid fa-chevron-down"></i></span>
+                    </summary>
+                    <div class="faq-answer">
+                        نعم، نرافقك منذ مرحلة تحليل الاحتياجات وحتى الإطلاق الفعلي، مع تدريب عملي كامل لفريق الحسابات والمبيعات والمخازن، ونسخ احتياطي سحابي آمن ودعم فني سريع ومستمر.
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQPage Structured Data for Google Featured Snippets -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "ما هو أفضل سيستم لإدارة الشركات والمخازن والفروع؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "أفضل سيستم هو الذي يُفصّل حول دورة عملك الفعلية؛ في Transyshub نطوّر سيستم ERP سحابي يربط الحسابات العامة، المخازن، المشتريات، المبيعات، شؤون الموظفين، وجميع الفروع في شاشة مركزية لحظية تعمل من الكمبيوتر أو الموبايل."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "هل يمكن تصميم وبرمجة سيستم مخصص بالكامل حسب طبيعة نشاطي؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "نعم 100%، يدرس فريق Transyshub الهندسي طريقة عمل شركتك أو مصنعك ونقوم ببرمجة سيستم مخصص وتطبيق ويب يطابق دورتك المستندية والمحاسبية مع قابلية توسع كاملة."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "هل تقدمون سيستم كاشير ومبيعات مربوط بمتجر إلكتروني؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بالتأكيد، نقدم سيستم نقاط بيع كاشير (POS) يدعم الباركود والفواتير الضريبية، مربوطاً بمزامنة لحظية مع متجرك الإلكتروني والمخازن وشركات الشحن وبوابات الدفع."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ما مميزات سيستم إدارة المطابع وخطوط الإنتاج من Transyshub؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "يتميز سيستم المطابع بحساب دقيق لتكاليف الورق والأحبار والقص والتجليد ومساحات البنرات تلقائياً، مع متابعة أوامر الشغل عبر مراحل التصميم والطباعة والتسليم."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "هل يشمل السيستم تدريب الموظفين ودعماً فنياً مستمراً؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "نعم، نوفر تدريباً عملياً شاملاً لفريقك، مع نسخ احتياطي سحابي مؤمّن ودعم فني مستمر من فريق Transyshub."
+          }
+        }
+      ]
+    }
+    </script>
+
     <!-- Final Call To Action Section -->
     <section id="cta-section" class="section-block">
         <div class="container">
             <div class="glass reveal-scale" style="padding: clamp(40px, 6vw, 72px) clamp(24px, 5vw, 56px); text-align: center; border-color: var(--border-emerald); background: radial-gradient(ellipse 75% 80% at 50% 0%, rgba(22, 224, 160, 0.16) 0%, rgba(7, 29, 23, 0.86) 70%);">
                 <span class="section-eyebrow" style="margin-bottom: 18px;"><i class="fa-solid fa-sparkles"></i> ابدأ رحلة التحول الرقمي</span>
                 <h2 style="font-size: clamp(26px, 3.8vw, 42px); margin-bottom: 18px;">
-                    هل أنت مستعد لبناء <span class="emerald-highlight">نظامك المتكامل</span> مع Transyshub؟
+                    هل أنت مستعد لبناء <span class="emerald-highlight">سيستم متكامل</span> مع Transyshub؟
                 </h2>
                 <p style="color: var(--text-light); opacity: 0.88; font-size: 16.5px; max-width: 640px; margin: 0 auto 34px; line-height: 1.85;">
-                    احصل على جلسة استشارية مجانية مع مهندسينا لدراسة نشاطك وتصميم نظام ERP أو تطبيق ويب مفصل على مقاس طموحاتك.
+                    احصل على جلسة استشارية مجانية مع مهندسينا لدراسة نشاطك وتصميم سيستم ERP أو تطبيق ويب مفصل على مقاس طموحاتك.
                 </p>
                 <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
                     <a href="request.php" class="cta-btn" style="padding: 15px 36px; font-size: 15.5px;">
-                        اطلب استشارتك ونظامك الآن <i class="fa-solid fa-arrow-left"></i>
+                        اطلب استشارتك والسيستم الآن <i class="fa-solid fa-arrow-left"></i>
                     </a>
                     <a href="https://wa.me/201141058632" target="_blank" rel="noopener" class="cta-btn btn-ivory" style="padding: 15px 32px; font-size: 15.5px;">
                         <i class="fa-brands fa-whatsapp" style="font-size: 18px; color: #0ca675;"></i> تواصل مباشر عبر واتساب

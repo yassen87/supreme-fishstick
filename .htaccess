@@ -1,6 +1,10 @@
-# .htaccess - TransSystem Hostinger Deployment
+# .htaccess - Transyshub Production & SEO Configuration
 
 RewriteEngine On
+
+# SEO Sitemap & Robots dynamic routing
+RewriteRule ^sitemap\.xml$ sitemap.php [L]
+RewriteRule ^robots\.txt$ robots.php [L]
 
 # إجبار HTTPS
 RewriteCond %{HTTPS} off
@@ -26,7 +30,7 @@ Options -Indexes
 
 # ضغط GZIP
 <IfModule mod_deflate.c>
-    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/json application/xml
+    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/json application/xml image/svg+xml
     <IfModule mod_setenvif.c>
         BrowserMatch ^Mozilla/4 gzip-only-text/html
         BrowserMatch ^Mozilla/4\.0[678] no-gzip
@@ -42,6 +46,7 @@ Options -Indexes
     ExpiresByType image/gif "access plus 1 year"
     ExpiresByType image/png "access plus 1 year"
     ExpiresByType image/webp "access plus 1 year"
+    ExpiresByType image/svg+xml "access plus 1 year"
     ExpiresByType text/css "access plus 1 month"
     ExpiresByType application/javascript "access plus 1 month"
     ExpiresByType application/pdf "access plus 1 month"
