@@ -99,7 +99,7 @@ if (isset($_POST['save_offer'])) {
             
             // Send WhatsApp notification if enabled
             if (!empty($user['whatsapp']) && $user['whatsapp_enabled']) {
-                $whatsapp_msg = "🔔 عرض جديد من TransSystem!\n\n" .
+                $whatsapp_msg = "🔔 عرض جديد من Transyshub!\n\n" .
                                 "🎁 العنوان: $title\n" .
                                 ($description ? "📝 الوصف: $description\n" : '') .
                                 ($link_url ? "🔗 الرابط: $link_url\n" : '') .
@@ -161,7 +161,7 @@ if (isset($_POST['toggle_status'])) {
             ]);
             
             if (!empty($user['whatsapp']) && $user['whatsapp_enabled']) {
-                $whatsapp_msg = "🔔 عرض جديد من TransSystem!\n\n" .
+                $whatsapp_msg = "🔔 عرض جديد من Transyshub!\n\n" .
                                 "🎁 العنوان: {$offer['title']}\n" .
                                 ($offer['description'] ? "📝 الوصف: {$offer['description']}\n" : '') .
                                 ($offer['link_url'] ? "🔗 الرابط: {$offer['link_url']}\n" : '') .

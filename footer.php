@@ -2,35 +2,49 @@
     <footer style="position: relative; z-index: 10;">
         <div class="container">
             <div class="footer-grid">
-                <div class="footer-info" style="text-align: right;">
-                    <a href="index.php" class="logo" style="margin-bottom: 20px; display: inline-block;">
-                        <img src="assets/logo-full.png" alt="TransSystem" class="logo-img" style="height: 42px;">
+                <div class="footer-info">
+                    <a href="index.php" class="brand-wordmark" style="padding: 0; font-size: 22px;">
+                        <span class="brand-dot">.</span>Transys<span class="brand-accent">hub</span>
                     </a>
-                    <p style="color: var(--text-muted); line-height: 1.8; font-size: 14.5px; max-width: 420px; margin-top: 10px;">
-                        نعمل في TransSystem على تسريع التحول الرقمي للشركات والمصانع والمطابع عبر أنظمة ذكية مخصصة، مرنة، آمنة، وقابلة للتطوير المستمر.
+                    <p>
+                        شريكك الهندسي لتصميم وتطوير أنظمة ERP المتكاملة وتطبيقات الويب السحابية المخصصة، نمنح الشركات والمصانع والمطابع سيطرة تشغيلية دقيقة ونمواً مستداماً.
                     </p>
                 </div>
-                <div class="footer-links" style="text-align: right;">
-                    <h4 style="font-size: 16px; font-weight: 800; color: var(--text-main); margin-bottom: 20px; border-bottom: 2px solid var(--primary-glow); display: inline-block; padding-bottom: 5px;">روابط سريعة</h4>
-                    <ul style="space-y: 10px;">
-                        <li style="margin-bottom: 8px;"><a href="index.php" style="color: var(--text-muted); font-size: 14px; transition: color 0.3s ease;">الرئيسية</a></li>
-                        <li style="margin-bottom: 8px;"><a href="services.php" style="color: var(--text-muted); font-size: 14px; transition: color 0.3s ease;">خدماتنا</a></li>
-                        <li style="margin-bottom: 8px;"><a href="clients.php" style="color: var(--text-muted); font-size: 14px; transition: color 0.3s ease;">شركاء النجاح</a></li>
-                        <li style="margin-bottom: 8px;"><a href="request.php" style="color: var(--text-muted); font-size: 14px; transition: color 0.3s ease;">اطلب نظامك</a></li>
+
+                <div class="footer-links">
+                    <h4>روابط سريعة</h4>
+                    <ul>
+                        <li><a href="index.php">الرئيسية</a></li>
+                        <li><a href="services.php">الخدمات والحلول</a></li>
+                        <li><a href="clients.php">المشاريع وشركاء النجاح</a></li>
+                        <li><a href="request.php">اطلب نظامك الآن</a></li>
                     </ul>
                 </div>
-                <div class="footer-links" style="text-align: right;">
-                    <h4 style="font-size: 16px; font-weight: 800; color: var(--text-main); margin-bottom: 20px; border-bottom: 2px solid var(--primary-glow); display: inline-block; padding-bottom: 5px;">تواصل معنا</h4>
-                    <ul style="space-y: 10px;">
-                        <li style="margin-bottom: 8px;"><a href="tel:01141058632" style="color: var(--text-muted); font-size: 14px; transition: color 0.3s ease;"><i class="fa-solid fa-phone" style="color: var(--primary); margin-left: 8px; font-size: 12px;"></i>01141058632</a></li>
-                        <li style="margin-bottom: 8px;"><a href="tel:01271928066" style="color: var(--text-muted); font-size: 14px; transition: color 0.3s ease;"><i class="fa-solid fa-phone" style="color: var(--primary); margin-left: 8px; font-size: 12px;"></i>01271928066</a></li>
-                        <li style="margin-bottom: 8px;"><a href="https://wa.me/201141058632" target="_blank" style="color: var(--text-muted); font-size: 14px; transition: color 0.3s ease;"><i class="fa-brands fa-whatsapp" style="color: var(--success); margin-left: 8px; font-size: 14px;"></i>واتساب (الدعم)</a></li>
-                        <li style="margin-bottom: 8px;"><a href="https://wa.me/201271928066" target="_blank" style="color: var(--text-muted); font-size: 14px; transition: color 0.3s ease;"><i class="fa-brands fa-whatsapp" style="color: var(--success); margin-left: 8px; font-size: 14px;"></i>واتساب (المبيعات)</a></li>
+
+                <div class="footer-links">
+                    <h4>حلولنا البرمجية</h4>
+                    <ul>
+                        <li><a href="services.php">أنظمة ERP للشركات</a></li>
+                        <li><a href="services.php">تطبيقات الويب السحابية</a></li>
+                        <li><a href="services.php">أنظمة إدارة المطابع</a></li>
+                        <li><a href="services.php">منصات التجارة الإلكترونية</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h4>تواصل مباشر</h4>
+                    <ul>
+                        <li><a href="tel:01141058632"><i class="fa-solid fa-phone" style="color: var(--primary); font-size: 12px;"></i> <span dir="ltr">0114 105 8632</span></a></li>
+                        <li><a href="tel:01271928066"><i class="fa-solid fa-phone" style="color: var(--primary); font-size: 12px;"></i> <span dir="ltr">0127 192 8066</span></a></li>
+                        <li><a href="https://wa.me/201141058632" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" style="color: var(--primary); font-size: 14px;"></i> واتساب المبيعات والدعم</a></li>
+                        <li><a href="https://wa.me/201271928066" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" style="color: var(--primary); font-size: 14px;"></i> واتساب استشارات الأنظمة</a></li>
                     </ul>
                 </div>
             </div>
-            <div class="footer-bottom" style="border-top: 1px solid var(--border-color); padding: 25px 0; text-align: center; font-size: 13.5px; color: var(--text-muted);">
-                &copy; <?php echo date('Y'); ?> TransSystem. جميع الحقوق محفوظة.
+
+            <div class="footer-bottom">
+                <div>&copy; <?php echo date('Y'); ?> <strong style="color: var(--text-main); font-family: 'Plus Jakarta Sans', sans-serif;" dir="ltr">.Transyshub</strong> — جميع الحقوق محفوظة.</div>
+                <div>هندسة أنظمة الـ ERP وتطبيقات الويب المتقدمة</div>
             </div>
         </div>
     </footer>

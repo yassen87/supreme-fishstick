@@ -22,7 +22,7 @@ return [
 
     // إعدادات التطبيق
     'app' => [
-        'name' => 'TransSystem',
+        'name' => 'Transyshub',
         'url' => 'https://emply.alulaprint.com',
         'timezone' => 'Africa/Cairo',
         'locale' => 'ar',
@@ -57,7 +57,7 @@ return [
         'username' => 'noreply@yourdomain.com',
         'password' => 'your_email_password',
         'from_address' => 'noreply@yourdomain.com',
-        'from_name' => 'TransSystem',
+        'from_name' => 'Transyshub',
     ],
 
     // إعدادات التخزين المؤقت
@@ -151,8 +151,8 @@ return [
             ['number' => '201141058632', 'label' => 'المبيعات والدعم الفني', 'default' => true],
             ['number' => '201271928066', 'label' => 'خدمة العملاء', 'default' => false],
         ],
-        'default_message' => 'مرحباً، أود الاستفسار عن خدمات TransSystem',
-        'position' => 'right', // right أو left
+        'default_message' => 'مرحباً، أود الاستفسار عن أنظمة ERP وتطبيقات الويب من Transyshub',
+        'position' => 'left', // right أو left
         'show_on_mobile' => true,
         'show_on_desktop' => true,
     ],

@@ -41,7 +41,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         $_SESSION['alert'] = [
             'type' => 'success',
-            'message' => 'تم إرسال طلبك بنجاح! سيتواصل معك فريق TransSystem في أقرب وقت.'
+            'message' => 'تم إرسال طلبك بنجاح! سيتواصل معك فريق Transyshub في أقرب وقت.'
         ];
     } catch (PDOException $e) {
         $_SESSION['alert'] = [

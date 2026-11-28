@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 80" width="360" height="80" fill="none">
+  <defs>
+    <linearGradient id="tsEmerald" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#19e6a4"/>
+      <stop offset="100%" stop-color="#0ea576"/>
+    </linearGradient>
+  </defs>
+  <!-- Geometric Hub Mark -->
+  <g transform="translate(8, 12)">
+    <rect x="0" y="0" width="56" height="56" rx="16" fill="#07261d" stroke="#19e6a4" stroke-opacity="0.35" stroke-width="1.5"/>
+    <path d="M16 20H40M28 20V40" stroke="url(#tsEmerald)" stroke-width="4.2" stroke-linecap="round"/>
+    <circle cx="40" cy="37" r="4.5" fill="#19e6a4"/>
+    <circle cx="16" cy="37" r="3.2" fill="#19e6a4" fill-opacity="0.55"/>
+  </g>
+  <!-- Wordmark -->
+  <text x="80" y="49" font-family="'Plus Jakarta Sans', 'Inter', system-ui, sans-serif" font-size="31" font-weight="800" fill="#f3faf7" letter-spacing="-0.8">
+    Transys<tspan fill="#19e6a4">hub</tspan><tspan fill="#19e6a4">.</tspan>
+  </text>
+</svg>

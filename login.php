@@ -73,7 +73,7 @@ require_once 'header.php';
     <div class="login-box glass">
         <i class="fa-solid fa-right-to-bracket" style="font-size: 40px; color: var(--primary); margin-bottom: 20px;"></i>
         <h2>تسجيل الدخول</h2>
-        <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 25px;">مرحباً بك مجدداً في TransSystem</p>
+        <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 25px;">مرحباً بك مجدداً في Transyshub</p>
         
         <?php if ($error): ?>
             <div class="alert alert-error" style="font-size: 13px; padding: 10px; margin-bottom: 15px;"><?php echo $error; ?></div>
